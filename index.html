@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero Shot Creative</title>
+<meta name="description" content="AI video ads for skincare, wellness and fitness brands: creator UGC, ASMR texture, product reveals and ad refreshes. From $75 per ad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small ad studio's showreel site, confident and clean, written for a busy brand founder
+   IDEA a screening wall of phones: the work plays first, the pitch sits around it
+   PICTURE a full-width strip of six real ads playing muted in phone frames on deep jar-lid navy
+   COLOUR white ground, HIVERNE lid navy #16234a in full bands, snow #eaf1fb panels, Calidew peach-coral #ff7a59 accent
+   TYPE Archivo condensed 800 (from the jar's label lettering) + Inter
+   LAYOUT laptop: title across the top, phone wall beneath at full width; phone: title, swipeable wall, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1124);--ink:light-dark(#121a33,#eef2fb);--mute:light-dark(#4a5576,#a9b4cf);--line:light-dark(#dde4f0,#24304f);--panel:light-dark(#eef3fb,#131c36);--navy:#16234a;--navy2:#0f1936;--coral:#ff7a59;--coralink:#16234a;--snow:#eaf1fb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:78%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,68px)}
+h2{font-size:clamp(32px,3.8vw,48px)}
+h3{font-size:22px;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.dark{background:var(--navy);color:#f2f5fc}
+.dark .mute{color:#b9c4e0}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.b1{background:var(--coral);color:var(--coralink)}
+.b1:hover{background:#ff8f73}
+.b2{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.b3{background:var(--navy);color:#fff}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:1px solid #26366a}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px max(5vw,16px)}
+.logo{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;font-size:24px;text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--coral)}
+.logo span{font-weight:500;font-stretch:90%;opacity:.85;margin-left:6px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:15px;font-weight:500}
+.links a{text-decoration:none;padding:8px 0}
+.links a:hover{color:var(--coral)}
+.links .btn{min-height:42px;padding:0 18px;font-size:15px}
+.hero{padding-bottom:28px}
+.for{display:inline-flex;align-items:center;gap:8px;background:#22336a;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;margin-bottom:18px}
+.for b{color:var(--coral)}
+.htop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hcopy{display:flex;flex-direction:column;gap:18px;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 2px 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.ph{flex:1 0 168px;max-width:200px;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ph:nth-child(even){margin-top:34px}
+.scr{position:relative;display:block;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--navy2);border:5px solid #2c3d73;transition:transform .2s ease,border-color .2s ease}
+.ph:hover .scr{transform:translateY(-6px);border-color:var(--coral)}
+.scr video,.scr img{width:100%;height:100%;object-fit:cover;display:block}
+.snd{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;background:#fff;color:#16234a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.pn{font-weight:700;font-size:15px;line-height:1.3}
+.pn span{display:block;font-weight:500;font-size:13px;color:#b9c4e0}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:13px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid #4a5b92;background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrows button:hover{border-color:var(--coral)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-bottom:1px solid var(--line)}
+.fact{padding:26px 24px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-family:Archivo,sans-serif;font-stretch:80%;font-size:clamp(30px,3vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.fact span{font-size:15px;color:var(--mute)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:36px}
+.head p{font-size:17px}
+.camp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{display:flex;flex-direction:column;gap:12px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tile .scr{border:0;border-radius:20px}
+.tile:hover .scr{transform:translateY(-5px)}
+.job{font-size:13px;font-weight:700;color:var(--mute)}
+.tile h3{font-size:21px}
+.tile p{font-size:15px;color:var(--mute)}
+.play{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(10,16,40,.25)}
+.dur{position:absolute;top:10px;right:10px;background:var(--navy);color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.refresh{background:var(--panel)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 56px;align-items:center}
+.rvid{width:100%;aspect-ratio:9/8;border-radius:24px;display:block;background:var(--navy2);object-fit:cover}
+.rcopy{display:flex;flex-direction:column;gap:18px}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-weight:600}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{flex:none;margin-top:3px}
+.angles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ang{background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:8px}
+.ang h3{font-size:20px}
+.ang p{font-size:15px;color:var(--mute)}
+.ang.you{background:var(--coral);color:var(--coralink)}
+.ang.you p{color:var(--coralink)}
+.route{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.route:before{content:"";position:absolute;left:12%;right:12%;top:27px;height:4px;border-radius:4px;background:var(--coral)}
+.stn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.dot{width:58px;height:58px;border-radius:50%;background:var(--navy);border:4px solid var(--coral);display:flex;align-items:center;justify-content:center;color:#fff}
+.stn h3{font-size:20px}
+.stn p{font-size:15px;color:var(--mute);max-width:240px}
+.dark .stn p{color:#b9c4e0}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.pc{border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+.pc.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pc.hot .mute,.pc.hot li{color:#c7d0ea}
+.amt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.amt b{font-family:Archivo,sans-serif;font-stretch:80%;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.pc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--mute)}
+.pc .btn{margin-top:auto}
+.tag{align-self:flex-start;background:var(--coral);color:var(--coralink);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:17px;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;line-height:1;color:var(--coral);transition:transform .2s ease}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--mute);font-size:16px;max-width:62ch}
+.cta{background:var(--coral);color:var(--coralink)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.cbox{background:#fff;color:#16234a;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.cbox ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+footer{font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+dialog{border:0;padding:0;background:transparent;max-width:min(94vw,900px);max-height:94vh;overflow:visible}
+dialog::backdrop{background:rgba(8,12,30,.88)}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#fff;margin-bottom:12px;font-weight:700}
+.lbbar button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#16234a;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+#lbv{display:block;max-height:80vh;max-width:100%;border-radius:20px;background:#000;margin:0 auto}
+#lbv.tall{aspect-ratio:9/16;height:80vh}
+#lbv.wide{aspect-ratio:9/8;width:min(90vw,860px);height:auto}
+.small{font-size:13px;text-align:center;color:#c9d2ee;margin-top:10px}
+@media (max-width:900px){.htop,.head,.rgrid,.faq,.cgrid{grid-template-columns:minmax(0,1fr)}.camp{grid-template-columns:repeat(2,minmax(0,1fr))}.angles{grid-template-columns:repeat(2,minmax(0,1fr))}.prices{grid-template-columns:minmax(0,1fr)}.fact{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:600px){.links a:not(.btn){display:none}.ph{flex:0 0 62%;max-width:none}.ph:nth-child(even){margin-top:0}.route{grid-template-columns:minmax(0,1fr)}.route:before{left:27px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.stn{flex-direction:row;align-items:flex-start;text-align:left;gap:16px}.stn>div{display:flex;flex-direction:column;gap:4px}.angles{grid-template-columns:minmax(0,1fr)}.camp{gap:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.scr,summary:after{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+<div class="wrap">
+<a class="logo" href="#top">Hero Shot<i>.</i><span>Creative</span></a>
+<div class="links">
+<a href="#work">Work</a>
+<a href="#campaign">Campaign</a>
+<a href="#refresh">Ad refresh</a>
+<a href="#pricing">Pricing</a>
+<a class="btn b1" href="#contact">Get a free concept</a>
+</div>
+</div>
+</nav>
+
+<header id="top" class="band dark hero">
+<div class="wrap">
+<div class="for" data-for hidden>Prepared for <b data-brand>your brand</b></div>
+<div class="htop">
+<h1>AI video ads for skincare and wellness brands that need fresh creative every week.</h1>
+<div class="hcopy">
+<p class="mute">Creator-style UGC, texture shots, product reveals and refreshed versions of ads you already run. Made for Meta, TikTok and Reels, first draft in 72 hours.</p>
+<div class="acts">
+<a class="btn b1" href="#contact">Get a free 15-sec concept</a>
+<a class="btn b2" href="#campaign">See a full campaign</a>
+</div>
+</div>
+</div>
+
+<div id="work" class="strip" aria-label="Sample ads">
+<button class="ph" data-v="hiverne-hero" data-t="HIVERNE · Hero promo" aria-label="Play HIVERNE hero promo with sound"><span class="scr"><video class="auto" src="media/preview/hiverne-hero.mp4" poster="media/hiverne-hero.jpg" muted loop playsinline preload="none"></video><span class="snd">Tap for sound</span></span><span class="pn">Hero promo<span>HIVERNE cream · 0:30</span></span></button>
+<button class="ph" data-v="hiverne-creator" data-t="HIVERNE · Creator ad" aria-label="Play HIVERNE creator ad with sound"><span class="scr"><video class="auto" src="media/preview/hiverne-creator.mp4" poster="media/hiverne-creator.jpg" muted loop playsinline preload="none"></video><span class="snd">Tap for sound</span></span><span class="pn">Problem to solution<span>HIVERNE cream · 0:30</span></span></button>
+<button class="ph" data-v="hiverne-asmr" data-t="HIVERNE · ASMR texture" aria-label="Play HIVERNE ASMR texture ad with sound"><span class="scr"><video class="auto" src="media/preview/hiverne-asmr.mp4" poster="media/hiverne-asmr.jpg" muted loop playsinline preload="none"></video><span class="snd">Tap for sound</span></span><span class="pn">ASMR texture<span>HIVERNE cream · 0:30</span></span></button>
+<button class="ph" data-v="hiverne-unboxing" data-t="HIVERNE · Holiday unboxing" aria-label="Play HIVERNE holiday unboxing ad with sound"><span class="scr"><video class="auto" src="media/preview/hiverne-unboxing.mp4" poster="media/hiverne-unboxing.jpg" muted loop playsinline preload="none"></video><span class="snd">Tap for sound</span></span><span class="pn">Holiday unboxing<span>HIVERNE cream · 0:15</span></span></button>
+<button class="ph" data-v="glaciva-reveal" data-t="Glaciva · Product reveal" aria-label="Play Glaciva product reveal with sound"><span class="scr"><video class="auto" src="media/preview/glaciva-reveal.mp4" poster="media/glaciva-reveal.jpg" muted loop playsinline preload="none"></video><span class="snd">Tap for sound</span></span><span class="pn">Cinematic reveal<span>Glaciva gel · 0:28</span></span></button>
+<button class="ph" data-v="calidew-serum-ugc" data-t="Calidew Serum · Creator UGC" aria-label="Play Calidew serum creator ad with sound"><span class="scr"><video class="auto" src="media/preview/calidew-serum-ugc.mp4" poster="media/calidew-serum-ugc.jpg" muted loop playsinline preload="none"></video><span class="snd">Tap for sound</span></span><span class="pn">Creator review<span>Calidew serum · 0:30</span></span></button>
+</div>
+<div class="sbar">
+<span class="mute">All samples are concept ads for fictional brands, made with AI.</span>
+<div class="arrows"><button type="button" id="prev" aria-label="Previous ads"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next ads"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+</div>
+</header>
+
+<section class="facts wrap" aria-label="At a glance">
+<div class="fact"><b>72 hours</b><span>to your first draft</span></div>
+<div class="fact"><b>From $75</b><span>per finished ad</span></div>
+<div class="fact"><b>9:16 · 4:5 · 1:1</b><span>the main feed sizes, ready for Ads Manager</span></div>
+<div class="fact"><b>Any angle</b><span>new hooks, creators and settings on request</span></div>
+</section>
+
+<section id="campaign" class="band">
+<div class="wrap">
+<div class="head">
+<h2>One product, four jobs. A testing set, not a single ad.</h2>
+<p class="mute">For HIVERNE Ceramide Barrier Cream I built each ad to do a different job in the funnel, so a brand can see which hook wins instead of betting everything on one video.</p>
+</div>
+<div class="camp">
+<button class="tile" data-v="hiverne-asmr" data-t="HIVERNE · ASMR texture" aria-label="Play ASMR texture ad"><span class="scr"><img src="media/hiverne-asmr.jpg" alt=""><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16234a" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:30</span></span><span class="job">Stops the scroll</span><h3>ASMR texture</h3><p>Foil peel, swirl and swipe. Proof of feel before a word is said.</p></button>
+<button class="tile" data-v="hiverne-unboxing" data-t="HIVERNE · Holiday unboxing" aria-label="Play holiday unboxing ad"><span class="scr"><img src="media/hiverne-unboxing.jpg" alt=""><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16234a" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:15</span></span><span class="job">Builds desire</span><h3>Holiday unboxing</h3><p>A gift-box moment by the tree, timed for seasonal sales.</p></button>
+<button class="tile" data-v="hiverne-creator" data-t="HIVERNE · Creator ad" aria-label="Play creator ad"><span class="scr"><img src="media/hiverne-creator.jpg" alt=""><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16234a" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:30</span></span><span class="job">Earns trust</span><h3>Creator ad</h3><p>"Winter is wrecking my skin." A first-person problem and fix.</p></button>
+<button class="tile" data-v="hiverne-hero" data-t="HIVERNE · Hero promo" aria-label="Play hero promo"><span class="scr"><img src="media/hiverne-hero.jpg" alt=""><span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#16234a" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="dur">0:30</span></span><span class="job">Closes the sale</span><h3>Hero promo</h3><p>Frosty product shots, benefits on screen and a clear offer card.</p></button>
+</div>
+</div>
+</section>
+
+<section id="refresh" class="band refresh">
+<div class="wrap rgrid">
+<video class="rvid auto" src="media/hiverne-refresh.mp4" poster="media/hiverne-refresh.jpg" muted loop playsinline controls preload="none" aria-label="Original ad next to the refreshed version"></video>
+<div class="rcopy">
+<h2>Your best ad is getting tired. Refresh it without a reshoot.</h2>
+<p class="mute">Audiences stop reacting after seeing the same video too often. I take footage you already have and give it a new look, while the edit that already works stays the same. Left is the original, right is the refresh.</p>
+<ul class="ticks">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>New creator, wardrobe and styling</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>New lighting, scene or season</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff7a59" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sharper product and label shots</li>
+</ul>
+<div class="acts"><a class="btn b3" href="#contact">Refresh one of my ads</a></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="head">
+<h2>Angles I can make for <span data-brand>your brand</span></h2>
+<p class="mute">The samples above are a starting point, not a menu. Each angle below answers a different reason someone hesitates to buy, and every one can be cut with several hooks for testing.</p>
+</div>
+<div class="angles">
+<div class="ang"><h3>Problem to solution</h3><p>Names the pain in the first two seconds, then shows the fix.</p></div>
+<div class="ang"><h3>Creator review</h3><p>A first-person take that feels like a friend's recommendation.</p></div>
+<div class="ang"><h3>Texture and ASMR</h3><p>Shows how it feels and looks before anyone speaks.</p></div>
+<div class="ang"><h3>Routine and GRWM</h3><p>Shows exactly where the product fits in a real day.</p></div>
+<div class="ang"><h3>Ingredient explainer</h3><p>Makes the formula simple to understand and easy to trust.</p></div>
+<div class="ang"><h3>Founder story</h3><p>The reason the brand exists, told in thirty seconds.</p></div>
+<div class="ang"><h3>Seasonal and gifting</h3><p>Timely hooks for holidays, launches and limited drops.</p></div>
+<div class="ang you"><h3>Your idea</h3><p>Send a script, a competitor ad you like or a rough thought. I'll build it.</p></div>
+</div>
+</div>
+</section>
+
+<section id="process" class="band dark">
+<div class="wrap">
+<div class="head"><h2>From product link to live ad</h2><p class="mute">No calls needed to start. Everything runs over email, and you approve each step.</p></div>
+<div class="route">
+<div class="stn"><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span><div><h3>Send your product</h3><p>A product link or photos, plus who you sell to.</p></div></div>
+<div class="stn"><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 19l4-1 10-10-3-3L6 15zM14 6l3 3"/></svg></span><div><h3>Approve the script</h3><p>A script with three hook options before anything is made.</p></div></div>
+<div class="stn"><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div><h3>Watch the draft</h3><p>First cut in 72 hours, as a link you can open on your phone.</p></div></div>
+<div class="stn"><span class="dot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h3>Launch</h3><p>Revisions, then final files in 9:16, 4:5 and 1:1.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="pricing" class="band">
+<div class="wrap">
+<div class="head"><h2>Simple starting prices, flexible for your budget</h2><p class="mute">Launch pricing while I take on my first brands. Every price is open to a quick chat, so tell me what you have to spend and I'll shape the package around it.</p></div>
+<div class="prices">
+<div class="pc"><h3>Single ad</h3><div class="amt"><b>$75</b><span class="mute">per ad, negotiable</span></div><ul><li>One video ad, 15 to 30 seconds</li><li>Two hook variations</li><li>9:16 and 1:1 (resized from the main cut)</li><li>One revision round</li></ul><a class="btn b2" href="#contact">Start with one ad</a></div>
+<div class="pc hot"><span class="tag">Most popular</span><h3>Test pack</h3><div class="amt"><b>$200</b><span class="mute">for 3 ads, save $25</span></div><ul><li>Three ads, three different angles</li><li>Three hooks per ad</li><li>9:16, 4:5 and 1:1 (resized from the main cut)</li><li>Two revision rounds</li></ul><a class="btn b1" href="#contact">Get the test pack</a></div>
+<div class="pc"><h3>Full campaign</h3><div class="amt"><b>Custom</b><span class="mute">priced by video count</span></div><ul><li>As many ads as your testing plan needs</li><li>Any mix of angles, creators and formats</li><li>9:16, 4:5 and 1:1, captions included</li><li>Two revision rounds</li></ul><a class="btn b2" href="#contact">Ask for a quote</a></div>
+</div>
+<p class="note">All prices in US dollars. Need 16:9 or a ratio shot from scratch? Available as a small add-on.</p>
+</div>
+</section>
+
+<section id="faq" class="band refresh">
+<div class="wrap faq">
+<h2>Questions brands ask first</h2>
+<div>
+<details><summary>Are the people in the ads real?</summary><p>No. Every creator is AI-generated, and I say so upfront so you can label ads the way your ad platform requires.</p></details>
+<details><summary>What do you need from me?</summary><p>Your product page link or clear product photos, who your customer is, and the claims you're allowed to make. A short email is enough.</p></details>
+<details><summary>Can I run these as paid ads?</summary><p>Yes. You get full commercial usage rights for Meta, TikTok, YouTube Shorts and your own website.</p></details>
+<details><summary>Am I limited to the formats shown here?</summary><p>Not at all. Bring any angle, audience, script or idea you want to test and I'll build it for your product.</p></details>
+<details><summary>How fast is delivery?</summary><p>The first draft lands 72 hours after you approve the script. Bigger campaigns are scheduled together so they arrive as one set.</p></details>
+</div>
+</div>
+</section>
+
+<section id="contact" class="band cta">
+<div class="wrap cgrid">
+<div style="display:flex;flex-direction:column;gap:16px">
+<h2>Want a free 15-second concept for <span data-brand>your brand</span>?</h2>
+<p style="font-size:18px">You'll see the quality on your own product before spending a dollar. If you like it, we talk about the full ad. If not, you keep the concept.</p>
+</div>
+<div class="cbox">
+<h3>How to claim it</h3>
+<ol><li>Reply to my email with your product link.</li><li>Tell me who the product is for.</li><li>Get your concept within 72 hours.</li></ol>
+</div>
+</div>
+</section>
+
+<footer class="band dark" style="padding-block:28px">
+<div class="wrap"><span>© 2026 Hero Shot Creative · AI video ads by Adil</span><span class="mute">All brands shown are fictional concepts.</span></div>
+</footer>
+
+<dialog id="lb" aria-label="Video player">
+<div class="lbbar"><span id="lbt"></span><button type="button" id="lbx" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<video id="lbv" controls playsinline></video>
+<p class="small">Concept ad · fictional brand · made with AI</p>
+</dialog>
+
+<script>
+{
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const setBrand = () => {
+  const h = location.hash.slice(1);
+  if (!/^for-[a-z0-9-]+$/i.test(h)) return;
+  const name = h.slice(4).split('-').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  if (!name) return;
+  document.querySelectorAll('[data-brand]').forEach(el => { el.textContent = name; });
+  document.querySelectorAll('[data-for]').forEach(el => { el.hidden = false; });
+};
+setBrand();
+window.addEventListener('hashchange', setBrand);
+
+const autoVids = document.querySelectorAll('video.auto');
+if (!reduce && 'IntersectionObserver' in window) {
+  const viewObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  }, { threshold: 0.35 });
+  autoVids.forEach(v => viewObs.observe(v));
+}
+
+const lb = document.getElementById('lb');
+const lbv = document.getElementById('lbv');
+const lbt = document.getElementById('lbt');
+const openVideo = (id, title) => {
+  autoVids.forEach(v => { if (!v.paused) v.pause(); });
+  lbv.className = id === 'hiverne-refresh' ? 'wide' : 'tall';
+  lbv.poster = 'media/' + id + '.jpg';
+  lbv.src = 'media/' + id + '.mp4';
+  lbt.textContent = title;
+  if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+  lbv.muted = false;
+  const p = lbv.play(); if (p && p.catch) p.catch(() => {});
+};
+const closeVideo = () => {
+  lbv.pause(); lbv.removeAttribute('src'); lbv.load();
+  if (lb.open) lb.close();
+};
+document.querySelectorAll('[data-v]').forEach(b => {
+  b.addEventListener('click', () => openVideo(b.dataset.v, b.dataset.t));
+});
+document.getElementById('lbx').addEventListener('click', closeVideo);
+lb.addEventListener('click', e => { if (e.target === lb) closeVideo(); });
+lb.addEventListener('close', () => { lbv.pause(); });
+
+const strip = document.querySelector('.strip');
+const step = dir => {
+  const first = strip.querySelector('.ph');
+  const w = first ? first.getBoundingClientRect().width + 16 : 200;
+  strip.scrollBy({ left: dir * w * 2, behavior: reduce ? 'auto' : 'smooth' });
+};
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+strip.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
+
+}
+</script>
+</body>
+</html>
