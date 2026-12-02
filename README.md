@@ -1,1 +1,1 @@
-# heroshotcreative.
+# heroshotcreative
